@@ -987,7 +987,7 @@ spec:
         autoRefresh: ""
         autoRefreshIntervals: []
         fiscalYearStartMonth: 0
-        from: now-6h
+        from: now-24h
         hideTimepicker: false
         timezone: browser
         to: now
