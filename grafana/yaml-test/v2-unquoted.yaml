@@ -1,0 +1,87 @@
+apiVersion: dashboard.grafana.app/v2
+kind: Dashboard
+metadata:
+  name: yamltest-v2-unquoted
+spec:
+  title: YAML test v2 (unquoted y keys)
+  annotations: []
+  cursorSync: "Off"
+  editable: true
+  liveNow: false
+  preload: false
+  links: []
+  tags: []
+  variables: []
+  timeSettings:
+    from: now-6h
+    to: now
+    autoRefresh: ""
+    autoRefreshIntervals: []
+    fiscalYearStartMonth: 0
+    hideTimepicker: false
+    timezone: browser
+  elements:
+    panel-1:
+      kind: Panel
+      spec:
+        id: 1
+        title: A (top)
+        description: ""
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries: []
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: text
+          spec:
+            options:
+              mode: markdown
+              content: Panel A, should be at y=0
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-2:
+      kind: Panel
+      spec:
+        id: 2
+        title: B (below A)
+        description: ""
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries: []
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: text
+          spec:
+            options:
+              mode: markdown
+              content: Panel B, should be at y=4
+            fieldConfig:
+              defaults: {}
+              overrides: []
+  layout:
+    kind: GridLayout
+    spec:
+      items:
+        - kind: GridLayoutItem
+          spec:
+            element: {kind: ElementReference, name: panel-1}
+            x: 0
+            y: 0
+            width: 12
+            height: 4
+        - kind: GridLayoutItem
+          spec:
+            element: {kind: ElementReference, name: panel-2}
+            x: 0
+            y: 4
+            width: 12
+            height: 4
