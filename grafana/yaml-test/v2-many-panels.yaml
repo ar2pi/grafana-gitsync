@@ -1,0 +1,701 @@
+apiVersion: dashboard.grafana.app/v2
+kind: Dashboard
+metadata:
+  name: yamltest-v2-many-panels
+spec:
+  title: YAML test v2 - 15 panel types
+  annotations: []
+  cursorSync: 'Off'
+  editable: true
+  liveNow: false
+  preload: false
+  links: []
+  tags:
+  - yaml-test
+  variables: []
+  timeSettings:
+    from: now-6h
+    to: now
+    autoRefresh: ''
+    autoRefreshIntervals: []
+    fiscalYearStartMonth: 0
+    hideTimepicker: false
+    timezone: browser
+  elements:
+    panel-1:
+      kind: Panel
+      spec:
+        id: 1
+        title: Time series
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: random_walk
+                    seriesCount: 3
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: timeseries
+          spec:
+            options: {}
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-2:
+      kind: Panel
+      spec:
+        id: 2
+        title: Stat
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: random_walk
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: stat
+          spec:
+            options:
+              reduceOptions:
+                calcs:
+                - lastNotNull
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-3:
+      kind: Panel
+      spec:
+        id: 3
+        title: Gauge
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: random_walk
+                    min: 0
+                    max: 100
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: gauge
+          spec:
+            options: {}
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-4:
+      kind: Panel
+      spec:
+        id: 4
+        title: Bar gauge
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: random_walk
+                    seriesCount: 5
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: bargauge
+          spec:
+            options:
+              orientation: horizontal
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-5:
+      kind: Panel
+      spec:
+        id: 5
+        title: Table
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: csv_content
+                    csvContent: 'service,requests,errors,p95_ms
+
+                      api,1200,12,180
+
+                      web,950,3,95
+
+                      worker,400,0,320
+
+                      auth,610,8,60'
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: table
+          spec:
+            options: {}
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-6:
+      kind: Panel
+      spec:
+        id: 6
+        title: Bar chart
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: csv_content
+                    csvContent: 'category,value
+
+                      Search,42
+
+                      Checkout,28
+
+                      Cart,17
+
+                      Profile,9
+
+                      Login,4'
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: barchart
+          spec:
+            options: {}
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-7:
+      kind: Panel
+      spec:
+        id: 7
+        title: Pie chart
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: csv_content
+                    csvContent: 'category,value
+
+                      Search,42
+
+                      Checkout,28
+
+                      Cart,17
+
+                      Profile,9
+
+                      Login,4'
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: piechart
+          spec:
+            options:
+              reduceOptions:
+                values: true
+                calcs: []
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-8:
+      kind: Panel
+      spec:
+        id: 8
+        title: Heatmap
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: random_walk
+                    seriesCount: 10
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: heatmap
+          spec:
+            options:
+              calculate: true
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-9:
+      kind: Panel
+      spec:
+        id: 9
+        title: Histogram
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: random_walk
+                    seriesCount: 2
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: histogram
+          spec:
+            options: {}
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-10:
+      kind: Panel
+      spec:
+        id: 10
+        title: State timeline
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: random_walk
+                    seriesCount: 3
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: state-timeline
+          spec:
+            options: {}
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-11:
+      kind: Panel
+      spec:
+        id: 11
+        title: Status history
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: random_walk
+                    seriesCount: 3
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: status-history
+          spec:
+            options: {}
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-12:
+      kind: Panel
+      spec:
+        id: 12
+        title: Logs
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: logs
+                    lines: 50
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: logs
+          spec:
+            options: {}
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-13:
+      kind: Panel
+      spec:
+        id: 13
+        title: Node graph
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: node_graph
+                    nodes:
+                      type: random
+                      count: 8
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: nodeGraph
+          spec:
+            options: {}
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-14:
+      kind: Panel
+      spec:
+        id: 14
+        title: Flame graph
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries:
+            - kind: PanelQuery
+              spec:
+                refId: A
+                hidden: false
+                query:
+                  kind: DataQuery
+                  group: grafana-testdata-datasource
+                  version: v0
+                  datasource:
+                    name: aeq1bpsr2483ke
+                  spec:
+                    scenarioId: flame_graph
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: flamegraph
+          spec:
+            options: {}
+            fieldConfig:
+              defaults: {}
+              overrides: []
+    panel-15:
+      kind: Panel
+      spec:
+        id: 15
+        title: Text
+        description: ''
+        links: []
+        data:
+          kind: QueryGroup
+          spec:
+            queries: []
+            queryOptions: {}
+            transformations: []
+        vizConfig:
+          kind: VizConfig
+          group: text
+          spec:
+            options:
+              mode: markdown
+              content: '## v2 YAML test
+
+                15 panels, one per visualization type, synced from Git as YAML.'
+            fieldConfig:
+              defaults: {}
+              overrides: []
+  layout:
+    kind: GridLayout
+    spec:
+      items:
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-1
+          x: 0
+          "y": 0
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-2
+          x: 8
+          "y": 0
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-3
+          x: 16
+          "y": 0
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-4
+          x: 0
+          "y": 8
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-5
+          x: 8
+          "y": 8
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-6
+          x: 16
+          "y": 8
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-7
+          x: 0
+          "y": 16
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-8
+          x: 8
+          "y": 16
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-9
+          x: 16
+          "y": 16
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-10
+          x: 0
+          "y": 24
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-11
+          x: 8
+          "y": 24
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-12
+          x: 16
+          "y": 24
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-13
+          x: 0
+          "y": 32
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-14
+          x: 8
+          "y": 32
+          width: 8
+          height: 8
+      - kind: GridLayoutItem
+        spec:
+          element:
+            kind: ElementReference
+            name: panel-15
+          x: 16
+          "y": 32
+          width: 8
+          height: 8
