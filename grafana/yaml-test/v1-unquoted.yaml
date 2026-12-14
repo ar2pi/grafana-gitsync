@@ -1,32 +1,32 @@
 apiVersion: dashboard.grafana.app/v1
 kind: Dashboard
 metadata:
-  name: yamltest-v1-unquoted
+    name: yamltest-v1-unquoted
 spec:
-  title: YAML test v1 (unquoted y keys)
-  schemaVersion: 42
-  panels:
-    - id: 1
-      type: text
-      title: A (top)
-      gridPos:
-        x: 0
-        y: 0
-        w: 12
-        h: 4
-      options:
-        mode: markdown
-        content: Panel A, should be at y=0
-    - id: 2
-      type: timeseries
-      title: B (below A)
-      gridPos:
-        x: 0
-        y: 4
-        w: 12
-        h: 6
-      targets:
-        - refId: Y
-          datasource:
-            type: grafana-testdata-datasource
-          scenarioId: random_walk
+    panels:
+        - gridPos:
+            h: 4
+            w: 12
+            x: 0
+            "y": 0
+          id: 1
+          options:
+            content: Panel A, should be at y=0
+            mode: markdown
+          title: A (top)
+          type: text
+        - gridPos:
+            h: 6
+            w: 12
+            x: 0
+            "y": 4
+          id: 2
+          targets:
+            - datasource:
+                type: grafana-testdata-datasource
+              refId: "Y"
+              scenarioId: random_walk
+          title: B (below A)
+          type: timeseries
+    schemaVersion: 42
+    title: YAML test v1 (unquoted y keys) - saved from UI
